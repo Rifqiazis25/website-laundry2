@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamikha Laundry | Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon"><i data-lucide="washing-machine"></i></div>
+        <div><h2>MAMIKHA</h2><span>LAUNDRY MANAGEMENT</span></div>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+    <nav>
+        <button class="nav-link active" data-page="dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+        <button class="nav-link" data-page="transaksi"><i data-lucide="receipt"></i>Transaksi Baru</button>
+        <button class="nav-link" data-page="riwayat"><i data-lucide="history"></i>Riwayat Transaksi</button>
+        <button class="nav-link" data-page="rekap"><i data-lucide="chart-no-axes-combined"></i>Rekap Penghasilan</button>
+        <button class="nav-link" data-page="layanan"><i data-lucide="tags"></i>Daftar Harga</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="help-card">
+            <i data-lucide="headset"></i>
+            <strong>Mamikha Laundry</strong>
+            <span>Kelola laundry lebih mudah dan praktis.</span>
+        </div>
+        <div class="profile">
+            <div class="avatar">A</div>
+            <div><strong>Administrator</strong><span>Pengelola Laundry</span></div>
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <div>
+        <span class="breadcrumb">Mamikha Laundry / <b id="breadcrumb">Dashboard</b></span>
+        <h2 id="page-heading">Dashboard</h2>
+    </div>
+    <div class="top-actions">
+        <div class="date-display"><i data-lucide="calendar-days"></i><span id="current-date"></span></div>
+        <div class="top-avatar">A</div>
+    </div>
+</header>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+    <div class="welcome-banner">
+        <div>
+            <span class="welcome-tag">MAMIKHA LAUNDRY</span>
+            <h1>Selamat datang! 👋</h1>
+            <p>Kelola transaksi dan pantau aktivitas laundry hari ini.</p>
+            <button class="btn-white" onclick="showPage('transaksi')"><i data-lucide="plus"></i>Buat Transaksi</button>
+        </div>
+        <div class="banner-decoration">
+            <i data-lucide="washing-machine"></i>
+            <i data-lucide="sparkles"></i>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <div><h3>Ringkasan Bisnis</h3><p>Informasi transaksi yang tercatat di perangkat ini.</p></div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-top"><span>Total Transaksi</span><div class="stat-icon purple"><i data-lucide="receipt"></i></div></div>
+            <h2 id="total-transaksi">0</h2><small>Seluruh transaksi</small>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>Pesanan Diproses</span><div class="stat-icon orange"><i data-lucide="washing-machine"></i></div></div>
+            <h2 id="total-proses">0</h2><small>Menunggu pengerjaan</small>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>Pesanan Selesai</span><div class="stat-icon green"><i data-lucide="check-circle"></i></div></div>
+            <h2 id="total-selesai">0</h2><small>Siap diambil atau sudah diambil</small>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>Total Pendapatan</span><div class="stat-icon blue"><i data-lucide="wallet"></i></div></div>
+            <h2 id="total-pendapatan">Rp0</h2><small>Uang yang sudah diterima</small>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <div><h3>Transaksi Terbaru</h3><p>Daftar transaksi laundry terakhir.</p></div>
+        <button class="btn-outline" onclick="showPage('riwayat')">Lihat Semua <i data-lucide="arrow-right"></i></button>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table>
+                <thead><tr><th>No. Nota</th><th>Pelanggan</th><th>Tanggal</th><th>Total</th><th>Status</th></tr></thead>
+                <tbody id="dashboard-table">
+                    <tr><td colspan="5" class="empty">Belum ada transaksi. Silakan buat transaksi pertama.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- TRANSAKSI BARU -->
+<section class="page" id="transaksi">
+    <div class="section-heading">
+        <div><h3>Buat Transaksi Baru</h3><p>Masukkan data pelanggan dan rincian cucian.</p></div>
+    </div>
+
+    <form id="transaction-form">
+    <div class="form-layout">
+
+        <div class="form-card">
+            <div class="card-title">
+                <div class="title-icon purple"><i data-lucide="user-round"></i></div>
+                <div><h3>Informasi Pelanggan</h3><p>Data pelanggan yang melakukan laundry.</p></div>
+            </div>
+
+            <div class="form-group">
+                <label>Nama Pelanggan</label>
+                <input type="text" id="customer-name" placeholder="Masukkan nama pelanggan">
+            </div>
+            <div class="form-group">
+                <label>Nomor WhatsApp</label>
+                <input type="tel" id="customer-phone" placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>Catatan Tambahan</label>
+                <textarea id="notes" placeholder="Catatan khusus jika ada..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="card-title">
+                <div class="title-icon green"><i data-lucide="shirt"></i></div>
+                <div><h3>Rincian Cucian</h3><p>Masukkan berat pakaian dan jumlah barang.</p></div>
+            </div>
+
+            <div class="laundry-item">
+                <div class="item-info">
+                    <div class="item-icon clothes"><i data-lucide="shirt"></i></div>
+                    <div><strong>Pakaian</strong><span>Rp5.000 / kg · Minimum Rp10.000</span></div>
+                </div>
+                <div class="form-group">
+                    <label>Berat (kg)</label>
+                    <input type="number" id="weight" min="0" step="0.01" value="0" placeholder="0.00">
+                </div>
+                <div class="item-subtotal" id="clothes-total">Rp0</div>
+            </div>
+
+            <div class="laundry-item">
+                <div class="item-info">
+                    <div class="item-icon blanket"><i data-lucide="bed-double"></i></div>
+                    <div><strong>Selimut</strong><span>Rp7.000 / lembar</span></div>
+                </div>
+                <div class="form-group">
+                    <label>Jumlah lembar</label>
+                    <input type="number" id="blanket" min="0" step="1" value="0">
+                </div>
+                <div class="item-subtotal" id="blanket-total">Rp0</div>
+            </div>
+
+            <div class="laundry-item">
+                <div class="item-info">
+                    <div class="item-icon bedsheet"><i data-lucide="layers"></i></div>
+                    <div><strong>Seprai</strong><span>Rp7.000 / lembar</span></div>
+                </div>
+                <div class="form-group">
+                    <label>Jumlah lembar</label>
+                    <input type="number" id="bedsheet" min="0" step="1" value="0">
+                </div>
+                <div class="item-subtotal" id="bedsheet-total">Rp0</div>
+            </div>
+        </div>
+
+        <!-- PEMBAYARAN -->
+        <div class="form-card payment-card">
+            <div class="card-title">
+                <div class="title-icon blue"><i data-lucide="wallet"></i></div>
+                <div><h3>Ringkasan Pembayaran</h3><p>Pilih pembayaran penuh di awal atau di akhir.</p></div>
+            </div>
+
+            <div class="summary-row"><span>Total Pakaian</span><strong id="summary-clothes">Rp0</strong></div>
+            <div class="summary-row"><span>Total Selimut</span><strong id="summary-blanket">Rp0</strong></div>
+            <div class="summary-row"><span>Total Seprai</span><strong id="summary-bedsheet">Rp0</strong></div>
+
+            <div class="grand-total">
+                <span>Total Tagihan</span>
+                <h2 id="grand-total">Rp0</h2>
+            </div>
+
+            <div class="form-group">
+                <label for="payment-method">Metode Pembayaran</label>
+                <select id="payment-method">
+                    <option value="awal">Bayar di Awal (Lunas)</option>
+                    <option value="akhir">Bayar di Akhir</option>
+                </select>
+            </div>
+
+            <div class="payment-result">
+                <div><span>Sudah Dibayar</span><strong id="paid-total">Rp0</strong></div>
+                <div><span>Sisa Tagihan</span><strong id="remaining-total">Rp0</strong></div>
+            </div>
+
+            <div class="form-group">
+                <label>Status Cucian</label>
+                <select id="status">
+                    <option value="Menunggu">Menunggu</option>
+                    <option value="Diproses">Diproses</option>
+                    <option value="Selesai">Selesai</option>
+                    <option value="Diambil">Diambil</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary full-width"><i data-lucide="save"></i>Simpan Transaksi</button>
+        </div>
+
+    </div>
+    </form>
+</section>
+
+<!-- RIWAYAT TRANSAKSI -->
+<section class="page" id="riwayat">
+    <div class="section-heading">
+        <div><h3>Riwayat Transaksi</h3><p>Nomor HP, status cucian, dan pembayaran dapat dilihat serta diubah di sini.</p></div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-toolbar">
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="text" id="search" placeholder="Cari nota, pelanggan, atau nomor HP...">
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No. Nota</th><th>Pelanggan</th><th>No. HP</th><th>Tanggal</th>
+                        <th>Total</th><th>Status Pembayaran</th><th>Sisa</th><th>Status Cucian</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table">
+                    <tr><td colspan="8" class="empty">Belum ada transaksi.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- REKAP PENGHASILAN -->
+<section class="page" id="rekap">
+    <div class="section-heading">
+        <div><h3>Rekap Penghasilan</h3><p>Penghasilan berdasarkan pembayaran yang sudah diterima.</p></div>
+    </div>
+
+    <div class="recap-grid">
+        <div class="recap-card">
+            <span>Penghasilan Minggu Ini</span>
+            <h2 id="income-week">Rp0</h2>
+            <p class="recap-note">Senin sampai Minggu minggu berjalan</p>
+        </div>
+        <div class="recap-card">
+            <span>Penghasilan Bulan Ini</span>
+            <h2 id="income-month">Rp0</h2>
+            <p class="recap-note">Akumulasi bulan berjalan</p>
+        </div>
+        <div class="recap-card">
+            <span>Penghasilan Tahun Ini</span>
+            <h2 id="income-year">Rp0</h2>
+            <p class="recap-note">Akumulasi tahun berjalan</p>
+        </div>
+    </div>
+
+    <div class="table-card recap-table-wrap">
+        <div class="table-toolbar"><strong>Rincian pembayaran diterima</strong></div>
+        <div class="table-responsive">
+            <table>
+                <thead><tr><th>No. Nota</th><th>Pelanggan</th><th>Tanggal Pembayaran</th><th>Jumlah Diterima</th></tr></thead>
+                <tbody id="income-table">
+                    <tr><td colspan="4" class="empty">Belum ada pembayaran.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- DAFTAR HARGA -->
+<section class="page" id="layanan">
+    <div class="section-heading">
+        <div><h3>Daftar Harga Laundry</h3><p>Tarif layanan Mamikha Laundry.</p></div>
+    </div>
+
+    <div class="price-grid">
+        <div class="price-card">
+            <div class="item-icon clothes"><i data-lucide="shirt"></i></div>
+            <span>PAKAIAN</span><h2>Rp5.000</h2><p>Per kilogram</p>
+            <div class="price-note">Minimum pembayaran Rp10.000</div>
+        </div>
+        <div class="price-card">
+            <div class="item-icon blanket"><i data-lucide="bed-double"></i></div>
+            <span>SELIMUT</span><h2>Rp7.000</h2><p>Per lembar</p>
+        </div>
+        <div class="price-card">
+            <div class="item-icon bedsheet"><i data-lucide="layers"></i></div>
+            <span>SEPRAI</span><h2>Rp7.000</h2><p>Per lembar</p>
+        </div>
+    </div>
+</section>
+
+<footer>© 2026 Mamikha Laundry. All rights reserved.</footer>
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
